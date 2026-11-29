@@ -47,7 +47,7 @@ body {
   margin: 32px 0 0; background: rgba(0, 0, 0, 0.5); color: white; line-height: 1.2; }
 .dropDown-title span {
   font-size: 0.8rem; }
-.dropDown-title date {
+.dropDown-title dates {
   position: absolute; right:0; font-size: 0.8rem;
 .dropped {
   display: block; padding: 30px; margin: 24px;
