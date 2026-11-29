@@ -312,17 +312,15 @@
         let x = document.getElementById(tileID);
         if (x.style.display === "none"){
           var actives = document.getElementsByClassName("active");
-          if (actives.length && actives[0] !== this) {
-              actives[0].classList.remove("active");
-              actives[0].style.display = "none";
-          }
-          x.style.display = "block";
           if (actives.length > 0) {
-            actives[0].className = actives[0].className.replace("active", "");
-          x.className += "active";
-          }
+            actives[0].classList.remove("active");
+            actives[0].style.display = "none"; }
+          x.style.display = "block";
+          x.classList.add("active");
         } else {
-          x.style.display = "none"; }}
+          x.style.display = "none";
+          x.classList.remove("active");
+      }
     </script>
     
 </body>
