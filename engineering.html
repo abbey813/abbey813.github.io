@@ -309,6 +309,7 @@
           var actives = document.getElementsByClassName("active");
           if (actives.length && actives[0] !== this) {
               actives[0].classList.remove("active");
+              actives[0].style.display = "none";
           }
           x.style.display = "block";
           if (actives.length > 0) {
