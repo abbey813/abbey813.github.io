@@ -263,8 +263,7 @@
               for the next cohort, and other events. <br>
               I was also invited to be a member of Tau Beta Pi (top 10% of the junior engineering class, by GPA). Here's a photo I used for my initiation requirement, of my next to CMU's Bent!
               <figure><img src="/photos/engr/aca/tbp.jpg" alt="me, next to the Bent"></figure>
-              Additionally, I was part of Women in MechE at CMU as the Lunch-and-Learn chair. I planned lunches with professors and local company recruiters, including facilitating catering. 
-      </div>
+              Additionally, I was part of Women in MechE at CMU as the Lunch-and-Learn chair. I planned lunches with professors and local company recruiters, including facilitating catering. </div></div>
 
     <!-- ---- EXPANDED RAUCH TILE -- --->
       <div class="dropped" id="rauchTile" style="display:none">
@@ -280,7 +279,7 @@
         <figure style="float:right;position:relative;top:6px"><img src="/photos/engr/rauch/rauch1.jpg" alt="manual mill" style="border:2px #e8edd5;width:240px;"><figcaption class="figNCap">manual mill</figcaption></figure>
         <figure style="float:right;position:relative;top:20px"><img src="/photos/engr/rauch/rauch2.jpg" alt="CNC" style="border:2px #e8edd5;width:200px;"><figcaption class="figNCap">CNC</figcaption></figure>
         <figure style="float:right;position:relative;bottom:30px"><img src="/photos/engr/rauch/rauch3.jpg" alt="lathe" style="border:2px #e8edd5;width:280px;"><figcaption class="figNCap">lathe</figcaption></figure></div>
-      </div>
+      </div></div>
 
     <!-- ---- EXPANDED CAD TILE -- --->
       <div class="dropped" id="cadTile" style="display:none">
@@ -307,11 +306,15 @@
       function toggleTile(tileID) {
         let x = document.getElementById(tileID);
         if (x.style.display === "none"){
-          var active = document.getElementsByClassName('active');
-          if (active.length && active[0] !== this) {
-              active[0].classList.remove('active');
+          var actives = document.getElementsByClassName("active");
+          if (actives.length && actives[0] !== this) {
+              actives[0].classList.remove("active");
           }
           x.style.display = "block";
+          if (actives.length > 0) {
+            actives[0].className = actives[0].className.replace("active", "");
+          x.className += "active";
+          }
         } else {
           x.style.display = "none"; }}
     </script>
