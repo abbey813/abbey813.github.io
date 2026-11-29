@@ -39,7 +39,7 @@ body {
 .dropDownTile {
   cursor:pointer; background: var(--bar); position: relative; height: 260px; width: 320px;
   background-position: center; border-radius: 10px; overflow: hidden; padding: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.25); margin: 16px; background-size: cover;}
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25); margin: 10px; background-size: cover;}
 .dropDownTile:hover {
   box-shadow: 0 8px 18px rgba(0,0,0,0.5);}
 .dropDown-title {
