@@ -50,7 +50,7 @@ body {
 .dropDown-title dates {
   position: absolute; right:0; top:0; font-size: 0.8rem; margin:10px; }
 .dropped {
-  display: block; padding: 30px; margin: 24px;
+  display: block; padding: 30px; margin: 24px; width: 100%;
   background: var(--bar); color: var(--bar-text); border-radius: 6px; }
 .flipTile {
   cursor:pointer; background: var(--bar); position: relative; height: 260px; width: 320px;
