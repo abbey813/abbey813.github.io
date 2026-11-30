@@ -340,14 +340,14 @@
       } else { startIndex = i; break; }}
      let lastOfRow=y;
 	   for (let j=startIndex; j < tiles.length; j++) {
-       if (j===0) { bwdDiff=13; 
+       if (j===0) { bwdDiff=50; 
         } else { bwdDiff = (tiles[j].offsetTop) - (tiles[j-1].offsetTop); }   
-  		 if (j===tiles.length-1) { fwdDiff=13;
+  		 if (j===tiles.length-1) { fwdDiff=50;
         } else { fwdDiff = (tiles[j+1].offsetTop) - (tiles[j].offsetTop); }     
-       if ((bwdDiff>8) && (fwdDiff>8)) { break;
+       if ((bwdDiff>10) && (fwdDiff>10)) { break;
         } else {
-            if (fwdDiff < 8) {
-              astOfRow = document.getElementById(tiles[j+1].id);
+            if (fwdDiff < 10) {
+              lastOfRow = document.getElementById(tiles[j+1].id);
             } else { break; } }
      }
      lastOfRow.after(x);
