@@ -327,22 +327,42 @@
     
     </div>
 
-    <!----- FUNCTION TO OPEN/CLOSE THE TILE EXPANSIONS -->
-    <script>
-      function toggleTile(tileID) {
-        let x = document.getElementById(tileID);
-        if (x.style.display === "none"){
-           x.style.display="block";
-           var actives = document.getElementsByClassName("active");
-           if (actives.length > 0) {
-              actives[0].style.display = "none"; 
-              actives[0].className = actives[0].className.replace("active",""); }
-           x.classList.add("active");
+  <!----- FUNCTION TO OPEN/CLOSE THE TILE EXPANSIONS -->
+  <script>
+    function toggleTile(coverTileId, tileId) {
+     let x = document.getElementById(tileId);
+     let y = document.getElementById(coverTileId);
+     const tiles = document.getElementsByClassName("dropDownTile");
+     let startIndex=0; let bwdDiff=0; let fwdDiff=0;
+     for (let i=0; i < tiles.length; i++) {
+      if (tiles[i].id !== coverTileId) {
+        startIndex = i;
+      } else { startIndex = i; break; }}
+     let lastOfRow=y;
+	   for (let j=startIndex; j < tiles.length; j++) {
+       if (j===0) { bwdDiff=13; 
+        } else { bwdDiff = (tiles[j].offsetTop) - (tiles[j-1].offsetTop); }   
+  		 if (j===tiles.length-1) { fwdDiff=13;
+        } else { fwdDiff = (tiles[j+1].offsetTop) - (tiles[j].offsetTop); }     
+       if ((bwdDiff>8) && (fwdDiff>8)) { break;
         } else {
-           x.style.display="none";
-           x.classList.remove("active"); }
-      }
-    </script>
+            if (fwdDiff < 8) {
+              astOfRow = document.getElementById(tiles[j+1].id);
+            } else { break; } }
+     }
+     lastOfRow.after(x);
+     if (x.style.display === "none"){ 
+        x.style.display="block";
+        var actives = document.getElementsByClassName("active");
+        if (actives.length > 0) {
+           actives[0].style.display = "none"; 
+           actives[0].className = actives[0].className.replace("active",""); }
+        x.classList.add("active");
+     } else {
+        x.style.display="none";
+        x.classList.remove("active"); }
+    }
+  </script>
     
 </body>
 </html>
